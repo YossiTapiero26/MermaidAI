@@ -1,0 +1,65 @@
+{
+  "name": "mermaid-ai",
+  "displayName": "MermaidAI",
+  "description": "Generate AI-powered visual documentation (Mermaid diagrams) from code and text.",
+  "version": "1.0.0",
+  "publisher": "cursor-ai",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Documentation",
+    "Visualization",
+    "AI"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cursor-ai/cursor-visual-docs.git"
+  },
+  "homepage": "https://github.com/cursor-ai/cursor-visual-docs",
+  "activationEvents": [
+    "onCommand:mermaid-ai.generateAIFromSelection"
+  ],
+  "main": "./out/extension-ai.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mermaid-ai.generateAIFromSelection",
+        "title": "Generate AI Visual Documentation"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "mermaid-ai.generateAIFromSelection",
+          "title": "Generate AI Visual Documentation",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "MermaidAI",
+      "properties": {
+        "mermaid-ai.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API Key for AI analysis"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc src/extension-ai.ts --outDir out --target ES2020 --module commonjs --esModuleInterop --skipLibCheck",
+    "package": "vsce package --no-dependencies",
+    "install": "cursor --install-extension mermaid-ai-1.0.0.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^18.17.0",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^5.3.3",
+    "vsce": "^2.15.0"
+  },
+  "dependencies": {
+    "mermaid": "^10.6.1"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "enabledLanguages": [
+    "python",
+    "javascript",
+    "typescript",
+    "java",
+    "csharp",
+    "go",
+    "rust"
+  ],
+  "diagramTypes": [
+    "sequence",
+    "flowchart",
+    "process"
+  ],
+  "theme": "default",
+  "outputFormat": "markdown",
+  "autoGenerate": false,
+  "outputDirectory": "docs",
+  "includeComments": true,
+  "maxDiagramComplexity": 10,
+  "customTemplates": {
+    "sequence": "sequenceDiagram\n    participant Client\n    participant Service\n    participant Database\n\n    Client->>Service: Request\n    Service->>Database: Query\n    Database-->>Service: Response\n    Service-->>Client: Result",
+    "flowchart": "flowchart TD\n    A[Start] --> B[Process]\n    B --> C[Decision]\n    C -->|Yes| D[Action]\n    C -->|No| E[Alternative]\n    D --> F[End]\n    E --> F",
+    "process": "graph LR\n    A[Input] --> B[Transform]\n    B --> C[Validate]\n    C --> D[Output]"
+  }
+}
